@@ -1,0 +1,160 @@
+import '../../models/song.dart';
+
+/// Catalogue transcribed from the user-supplied track-list screenshots.
+///
+/// Genre, artwork, and some durations are intentionally omitted because they
+/// are not visible in the source screenshots (see MIDIP_OPENCODE_GUIDE.md §4).
+const List<Song> songsData = [
+  Song(
+    id: 'song_001',
+    title: 'いますぐ輪廻 - Retry Now',
+    artist: 'NAKISO',
+    album: 'Retry Now',
+    duration: Duration(minutes: 2, seconds: 3),
+  ),
+  Song(
+    id: 'song_002',
+    title: 'Zero Gravity',
+    artist: 'Vestia Zeta',
+    album: 'V/Z',
+    duration: Duration(minutes: 3, seconds: 59),
+  ),
+  Song(
+    id: 'song_003',
+    title: 'RADIO:ON',
+    artist: 'Vestia Zeta',
+    album: 'V/Z',
+    duration: Duration(minutes: 3, seconds: 27),
+  ),
+  Song(
+    id: 'song_004',
+    title: 'ILLIT - NOT CUTE ANYMORE | Japanese Cover',
+    artist: 'Lime',
+    duration: Duration(minutes: 2, seconds: 13),
+  ),
+  Song(
+    id: 'song_005',
+    title: '1% Battery Girl (feat. ChiliChill)',
+    artist: 'Sān-Z & HOYO-MiX',
+    album: '1% Battery Girl',
+  ),
+  Song(id: 'song_006', title: 'Way 2 U', artist: 'Ouro Kronii'),
+  Song(id: 'song_007', title: 'Sweet My Love'),
+  Song(
+    id: 'song_008',
+    title: "I'm Human Too",
+    artist: 'Ouro Kronii',
+    album: 'Way 2 U',
+    duration: Duration(minutes: 2, seconds: 50),
+  ),
+  Song(
+    id: 'song_009',
+    title: 'story time',
+    artist: 'Hoshimachi Suisei, AZKi, Moona Hoshinova & IRyS',
+    album: 'story time',
+    duration: Duration(minutes: 3, seconds: 36),
+  ),
+  Song(
+    id: 'song_010',
+    title: 'GUM&DROP',
+    artist: 'Hoshimachi Suisei',
+    duration: Duration(minutes: 3, seconds: 5),
+  ),
+  Song(
+    id: 'song_011',
+    title: 'The Art of Chasing You (feat. Ade Paloh)',
+    artist: 'magnolia celebration',
+    album: 'Too Shy, Too Blind',
+    duration: Duration(minutes: 5, seconds: 6),
+  ),
+  Song(
+    id: 'song_012',
+    title: 'That Way',
+    artist: 'Takanashi Kiara',
+    album: 'Vogelfrei',
+  ),
+  Song(
+    id: 'song_013',
+    title: 'Tiga (feat. Natasya Elvira)',
+    artist: 'societeit de harmonie',
+    album: 'Tiga',
+  ),
+  Song(
+    id: 'song_014',
+    title: 'ソワレ',
+    artist: 'Hoshimachi Suisei',
+    duration: Duration(minutes: 3, seconds: 54),
+  ),
+  Song(
+    id: 'song_015',
+    title: '月に向かって撃て - Moonshot',
+    artist: 'Suisei Hoshimachi',
+    duration: Duration(minutes: 3, seconds: 29),
+  ),
+  Song(
+    id: 'song_016',
+    title: 'more with u (feat. Megpoid)',
+    artist: 'isidore. & Megpoid',
+    album: 'more with u',
+    duration: Duration(minutes: 3, seconds: 45),
+  ),
+  Song(
+    id: 'song_017',
+    title: 'Astronaut Song',
+    artist: 'jomm & readyaimfire27',
+    album: 'Astronaut Song',
+    duration: Duration(minutes: 3, seconds: 8),
+  ),
+  Song(
+    id: 'song_018',
+    title: 'Better Luck Next Time (feat. Shiki Miyoshino)',
+    artist: 'Alohaii',
+    album: 'Better Luck Next Time',
+    duration: Duration(minutes: 4, seconds: 8),
+  ),
+  Song(
+    id: 'song_019',
+    title: 'Teka-Teki Hati',
+    artist: 'Kobo Kanaeru & Vestia Zeta',
+    album: 'Teka-Teki Hati',
+  ),
+  Song(
+    id: 'song_020',
+    title: 'Anone Soredene meme anime versi Indonesia (Aya Aulya)',
+    artist: 'Aya Aulya',
+  ),
+  Song(id: 'song_021', title: 'ある春の恋人 - Spring Lovers'),
+  Song(
+    id: 'song_022',
+    title: 'Lover Girl',
+    artist: 'Laufey',
+    album: 'A Matter of Time',
+    duration: Duration(minutes: 2, seconds: 45),
+  ),
+  Song(
+    id: 'song_023',
+    title: 'インコンプリート - incomplete',
+    artist: 'RYUSENKEI',
+    album: 'incomplete',
+    duration: Duration(minutes: 2, seconds: 6),
+  ),
+  Song(
+    id: 'song_024',
+    title: 'From The Start',
+    artist: 'Cecilia Immergreen',
+    album: 'From The Start',
+    duration: Duration(minutes: 2, seconds: 50),
+  ),
+  Song(
+    id: 'song_025',
+    title: '[Cover] brave heart - Kaela Kovalskia',
+    artist: 'Kaela Kovalskia Ch. hololive',
+    duration: Duration(minutes: 4, seconds: 8),
+  ),
+  Song(id: 'song_026', title: 'なんもねえ - Nanmonee', artist: 'Wasureranneyo'),
+  Song(
+    id: 'song_027',
+    title: 'Wild Goose Chase',
+    artist: 'Debnotdebt & Filsummer',
+  ),
+];

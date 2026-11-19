@@ -1,0 +1,64 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "hemattoken/deepseek-v4.1-flash",
+  "provider": {
+    "hemattoken": {
+      "name": "HematToken",
+      "npm": "@ai-sdk/openai-compatible",
+      "api": "https://api.hemattoken.id/v1",
+      "env": [
+        "HEMATTOKEN_API_KEY"
+      ],
+      "models": {
+        "deepseek-v4-flash": {
+          "name": "DeepSeek V4 Flash",
+          "id": "hemattoken/deepseek-v4-flash",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        },
+        "deepseek-v4-pro": {
+          "name": "DeepSeek V4 Pro",
+          "id": "hemattoken/deepseek-v4-pro",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        },
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "id": "hemattoken/deepseek-v4.1-flash",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        },
+        "deepseek-v4.1-flash-abliterated": {
+          "name": "DeepSeek V4.1 Flash Abliterated",
+          "id": "hemattoken/deepseek-v4.1-flash-abliterated",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        },
+        "deepseek-v4.1-flash-jailbreak": {
+          "name": "DeepSeek V4.1 Flash Jailbreak",
+          "id": "hemattoken/deepseek-v4.1-flash-jailbreak",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        },
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "DeepSeek V4.1 Flash Uncensored",
+          "id": "hemattoken/deepseek-v4.1-flash-uncensored",
+          "limit": {
+            "context": 1048576,
+            "output": 32000
+          }
+        }
+      }
+    }
+  }
+}
