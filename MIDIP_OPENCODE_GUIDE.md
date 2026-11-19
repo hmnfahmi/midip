@@ -369,13 +369,13 @@ Running the app on the emulator, building the APK/App Bundle, and visual QA rema
 
 ## 12. Validation and reporting
 
-After modifying the project:
-1. Run `dart format lib test` (or the applicable project paths).
-2. Run `flutter pub get` if dependencies changed.
-3. Run `flutter analyze`.
-4. Run `flutter test`.
-5. If the Android emulator is visible to the current Flutter environment, run the app on the exact target device.
-6. If emulator access is not configured, state that limitation and provide the exact next step.
+OpenCode performs static validation only, using the Windows Flutter SDK invoked from WSL through `powershell.exe`:
+1. `dart format lib test` (or the applicable project paths).
+2. `flutter pub get` if dependencies changed.
+3. `flutter analyze`.
+4. `flutter test`.
+
+Emulator run, APK/App Bundle build, deployment, and visual QA are manual human actions on Windows and are outside OpenCode's validation scope.
 
 Report:
 - Files changed.
