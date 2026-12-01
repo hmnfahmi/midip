@@ -8,6 +8,7 @@ const List<Song> songsData = [
   Song(
     id: 'song_001',
     title: 'いますぐ輪廻 - Retry Now',
+    image: 'assets/images/albums/いますぐ輪廻 - Retry Now.jpg',
     artist: 'NAKISO',
     album: 'Retry Now',
     duration: Duration(minutes: 2, seconds: 3),
@@ -29,12 +30,14 @@ const List<Song> songsData = [
   Song(
     id: 'song_004',
     title: 'ILLIT - NOT CUTE ANYMORE | Japanese Cover',
+    image: 'assets/images/albums/ILLIT - NOT CUTE ANYMORE.jpg',
     artist: 'Lime',
     duration: Duration(minutes: 2, seconds: 13),
   ),
   Song(
     id: 'song_005',
     title: '1% Battery Girl (feat. ChiliChill)',
+    image: 'assets/images/albums/1% Battery Girl (feat. ChiliChill).jpg',
     artist: 'Sān-Z & HOYO-MiX',
     album: '1% Battery Girl',
   ),
@@ -43,6 +46,7 @@ const List<Song> songsData = [
   Song(
     id: 'song_008',
     title: "I'm Human Too",
+    image: "assets/images/albums/I'm Human Too.jpg",
     artist: 'Ouro Kronii',
     album: 'Way 2 U',
     duration: Duration(minutes: 2, seconds: 50),
@@ -57,12 +61,14 @@ const List<Song> songsData = [
   Song(
     id: 'song_010',
     title: 'GUM&DROP',
+    image: 'assets/images/albums/GUM&DROP.jpg',
     artist: 'Hoshimachi Suisei',
     duration: Duration(minutes: 3, seconds: 5),
   ),
   Song(
     id: 'song_011',
     title: 'The Art of Chasing You (feat. Ade Paloh)',
+    image: 'assets/images/albums/The Art of Chasing You (feat. Ade Paloh).jpg',
     artist: 'magnolia celebration',
     album: 'Too Shy, Too Blind',
     duration: Duration(minutes: 5, seconds: 6),

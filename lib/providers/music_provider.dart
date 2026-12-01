@@ -17,6 +17,17 @@ class MusicFilters {
   static const List<String> values = [all, favorites, recentlyPlayed];
 }
 
+/// Bottom navigation destinations. Kept as plain constants so the shell stays
+/// lightweight and a beginner can follow the mapping.
+class AppTabs {
+  AppTabs._();
+
+  static const int discover = 0;
+  static const int library = 1;
+  static const int favorites = 2;
+  static const int profile = 3;
+}
+
 class MusicProvider extends ChangeNotifier {
   final List<Song> _songs = songsData;
   final List<Playlist> _playlists = playlistsData;
@@ -30,6 +41,9 @@ class MusicProvider extends ChangeNotifier {
   final Set<String> _favoriteSongIds = {};
 
   final List<String> _recentSongIds = ['song_002', 'song_010', 'song_022'];
+
+  int _selectedTab = AppTabs.discover;
+  String? _openedPlaylistId;
 
   String get selectedFilter => _selectedFilter;
 
@@ -46,6 +60,35 @@ class MusicProvider extends ChangeNotifier {
   List<String> get filters => MusicFilters.values;
 
   Set<String> get favoriteSongIds => Set.unmodifiable(_favoriteSongIds);
+
+  int get selectedTab => _selectedTab;
+
+  /// Playlist currently opened in the lightweight detail view, if any.
+  Playlist? get openedPlaylist => findPlaylistById(_openedPlaylistId);
+
+  void selectTab(int index) {
+    if (index < 0 || index > AppTabs.profile || _selectedTab == index) return;
+
+    _selectedTab = index;
+    notifyListeners();
+  }
+
+  void openPlaylist(String playlistId) {
+    if (findPlaylistById(playlistId) == null ||
+        _openedPlaylistId == playlistId) {
+      return;
+    }
+
+    _openedPlaylistId = playlistId;
+    notifyListeners();
+  }
+
+  void closePlaylist() {
+    if (_openedPlaylistId == null) return;
+
+    _openedPlaylistId = null;
+    notifyListeners();
+  }
 
   Song? findSongById(String? songId) {
     if (songId == null) return null;
@@ -70,12 +113,15 @@ class MusicProvider extends ChangeNotifier {
   List<Song> get filteredSongs {
     final query = _searchQuery.trim().toLowerCase();
 
-    return _songs.where((song) {
-      if (!_matchesFilter(song)) return false;
-      if (query.isEmpty) return true;
+    // Recently Played must keep history order (most recent first), so it
+    // reads from the history list instead of scanning the catalogue.
+    final source = _selectedFilter == MusicFilters.recentlyPlayed
+        ? recentlyPlayedSongs
+        : _songs.where(_matchesFilter).toList();
 
-      return _matchesQuery(song, query);
-    }).toList();
+    if (query.isEmpty) return source;
+
+    return source.where((song) => _matchesQuery(song, query)).toList();
   }
 
   List<Song> get recentlyPlayedSongs {
@@ -137,15 +183,11 @@ class MusicProvider extends ChangeNotifier {
     return playlist.songIds.map(findSongById).whereType<Song>().toList();
   }
 
+  /// Catalogue-level filter. Recently Played is handled separately so it can
+  /// preserve history order.
   bool _matchesFilter(Song song) {
-    switch (_selectedFilter) {
-      case MusicFilters.favorites:
-        return _favoriteSongIds.contains(song.id);
-      case MusicFilters.recentlyPlayed:
-        return _recentSongIds.contains(song.id);
-      default:
-        return true;
-    }
+    return _selectedFilter != MusicFilters.favorites ||
+        _favoriteSongIds.contains(song.id);
   }
 
   bool _matchesQuery(Song song, String query) {
